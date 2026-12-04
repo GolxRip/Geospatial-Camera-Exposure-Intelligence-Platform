@@ -23,7 +23,7 @@ runs; none has produced a result. Commands are in `eval/README.md` section 5. Th
 | Tier 1 banner drift | 13 synthetic banner pairs | **No** |
 | IG-DCTF fusion accuracy (F1 0.976 vs 0.811) | 120 team-written scenarios | **No** |
 | Gate thresholds (0.50 / 0.85) | Flat synthetic sweep, never calibrated | **No** |
-| Adaptive attacker | Not studied; known failures: small cover 0/16, 30 s loops 10/16 | Partly (failures found on Avenue) |
+| Adaptive attacker | **Executed on Avenue (`n=16`, Test D `adaptive_sweep_v2`, 2026-12-04)**: `loop_crossfade_10s` `15/16`; `loop_noisy_10s`, `freeze_jitter`, `partial_cover_{2,5,12,20}pct` **`0/16`**; `slow_blur_300s` `11/16 deg / 3/16 trip`, `600s` `1/16 deg / 0/16 trip`; `loop_{45,60}s` `10/16` (clips `<113/150s`) | **Yes (Avenue held-out evasion curve)** |
 | Exposure context | Censys 104,218-host aggregate, one day | Yes (aggregate, single day) |
 
 ---
@@ -195,7 +195,7 @@ CDnet PTZ is the closest public source of real camera motion. A 2026 paper used 
 | 1 | B + A on MEVA subset | About 35 to 55 GB download (streaming mode done 2026-11-28) | Tight false-alarm bound; first cross-scene held-out result |
 | 2 | A on UCF-Crime normal, ShanghaiTech, UCSD, own clips | Downloads (UCF-Crime about 25 GB for normal parts per the HyperAI listing, size **not verified**) | Scene diversity, per-condition table |
 | 3 | C on VIFFD + CDnet (if reachable) | Small downloads | External tamper check not built by us |
-| 4 | D adaptive sweep | Code done 2026-11-28; run only | Evasion curves; honest limits section |
+| 4 | D adaptive sweep | Code done 2026-11-28; **run on Avenue 2026-12-04 (`eval/results/adaptive_sweep_v2/`)** | Evasion curves written into `main.tex`; still needs `>=150s` clips for full 45/60s loops |
 | 5 | E conformal calibration | Steps 1 and 2 data (script done 2026-11-28) | Thresholds justified by data, with a stated guarantee |
 | 6 | F testbed + G own-device drift | 2 to 4 owned cameras, a few weeks of daily banner logs (scripts done 2026-11-28) | First real end-to-end fusion evidence; real benign-drift case study |
 
@@ -203,9 +203,9 @@ CDnet PTZ is the closest public source of real camera motion. A 2026 paper used 
 
 - **Speed figure mismatch (fixed 2026-11-28):** `main.tex` quoted 281.9 FPS from the synthetic-pattern benchmark; it now quotes the
   real-frame `v2` figures used by the report and `paper/CLAIMS.md` C12 (242.7 FPS at 320 px, 59.9 FPS at 640 px).
-- **Missing related work (claim C13 at risk):** UHCTD, SurFi, PRNU and ENF are not cited in `main.tex`.
-- **Unchecked references:** 16 entries in `references.bib` are still marked VERIFY.
-- **Never compiled:** `main.tex` has not been compiled since the last edits.
+- **Missing related work (fixed 2026-12-04, claim C13 narrowed):** UHCTD, SurFi, PRNU, ENF, `arXiv:2505.03832`, US 8,806,632, and MATE added and cited in `paper/main.tex` Section~\ref{sec:related} & Table `tab:related`.
+- **Unchecked references (verified 2026-12-04):** All `15` `VERIFY` entries in `paper/references.bib` checked against primary records (authors/titles/DOIs/pages fixed; `VERIFY` notes cleared) + `8` new entries added (`report/san.bib` retains separate Review 2 `VERIFY` notes).
+- **Never compiled:** `main.tex` still needs compilation in Overleaf (`lint_tex.py` structural check run only).
 - **Synthetic corpus:** keep the 120-scenario corpus labelled as a formula sanity check; once Test F exists, the headline fusion claim
   should move to it.
 

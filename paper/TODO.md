@@ -10,10 +10,8 @@ Tick items with the date; add new ones at the bottom of their section. Mirror im
 
 ## Paper hygiene (small, do soon)
 - [x] 2026-10-10 all figure PDFs final (fig 09 recompiled)
-- [ ] Add missing prior art to Related Work and soften the novelty claim (C13): ENF false-frame injection (Sensors 2019),
-      SurFi looping detection (arXiv 1904.01350), PRNU surveillance-camera authentication (Expert Syst. Appl. 2026),
-      US 8,806,632 (IP-device spoofing via HTTP/TCP fingerprints), MATE trust-aware fusion (CCS 2025), camera tamper datasets (UHCTD).
-- [ ] Verify every `references.bib` entry marked VERIFY.
+- [x] 2026-12-04 Added missing prior art (`ENF` Sensors 2019, `SurFi` WiSec 2019, `PRNU` Expert Syst. Appl. 2026, `US 8,806,632`, `MATE` ACM CCS 2025, `UHCTD` AVSS 2019, `arXiv:2505.03832`) to Related Work & narrowed novelty claim (`C13`) in `paper/main.tex` (`tab:related`).
+- [x] 2026-12-04 Verified all `15` `VERIFY`-marked entries in `paper/references.bib` against primary bibliographic records (fixed mismatched authors/titles/DOIs/pages; `report/san.bib` remains separate for Review 2).
 - [ ] Fill in authors/affiliations in `main.tex`.
 - [ ] Compile all 10 figures and `main.tex` in Overleaf; fix layout issues; tell the agent about compile errors.
 - [x] 2026-11-27 Re-run full pytest suite: `backend/tests/` (`373 passed, 1 skipped`) and `video_pipeline/tests/` (`52 passed` after `conftest.py` path fix); single-source test totals (`439 pytest` / `81 Vitest across 11 suites` / `265 golden vectors`) synced in `frontend/src/lib/content/facts.manual.ts`.
@@ -33,14 +31,14 @@ Tick items with the date; add new ones at the bottom of their section. Mirror im
 
 ## Q1 work (see Q1.md)
 - [~] U1 Calibrated evidence + conformal gate: `eval/calibrate_thresholds.py` (split conformal on saved clean-footage scores) written 2026-11-28, smoke-tested only; needs clean scores from MEVA (see "Run next").
-- [~] U2 Loop/replay detection solved in `v2` (`15/16` held-out Avenue); adaptive-attacker suite added to `eval/robustness_sweep.py` (`--variants adaptive`) on 2026-11-28, not run yet
+- [x] **2026-12-04** U2/U4 Test D adaptive suite executed on Kali across 16 held-out CUHK Avenue clips (`eval/results/adaptive_sweep_v2/`): `loop_crossfade_10s` `15/16`, `loop_{45,60}s` `10/16` (truncated `<18 s` on short clips), `loop_noisy_10s` `0/16`, `freeze_jitter` `0/16`, `partial_cover_{2,5,12,20}pct` `0/16`, `slow_blur_300s` `11/16 degraded` / `3/16 tripped`, `slow_blur_600s` `1/16 degraded` / `0/16 tripped`; written up in `paper/main.tex` (Table `tab:adaptive`, Discussion). Long-clip Test D (>= 150 s clips) still needed for true 45/60 s loops.
 - [~] U3 Real data: (a) longitudinal Censys (single-day `104,218`-host aggregate saved), (b) controlled physical camera testbed: scripts in `testbed/` (2026-11-28), no camera yet
 - [ ] U4 Adaptive-adversary analysis (run the adaptive suite, then write it up)
 - [ ] U5 Decision-theoretic dispatch evaluation (optional)
 
 ## Run next (code ready 2026-11-28, nothing below has been run; see `testing_rp.md`)
 - [ ] Test B: clean-footage false alarms on MEVA: `python eval/tier2_real_footage.py --clean-only --save-scores eval/scores/meva ...`
-- [ ] Test D: `python eval/robustness_sweep.py --variants adaptive` on Avenue `testing_videos` (`v1` and `v2`)
+- [x] 2026-12-04 Test D: `eval/robustness_sweep.py --variants adaptive --max-seconds 180` run on Avenue `testing_videos` (`v2`, saved to `eval/results/adaptive_sweep_v2/`) — needs re-run on `>= 150 s` clips for full 45/60 s loops
 - [ ] Test E: `python eval/calibrate_thresholds.py` on the saved scores, output to `eval/calibration/` (not `eval/results/`); log any threshold change as "tuned after seeing data"
 - [ ] Tests F/G: owned-camera testbed (`testbed/README.md`) once a camera is available
 - [ ] Re-run the full pytest suite (440), `npm run build`, `npm run test:e2e` and `docker compose up` after the 2026-11-28 changes
